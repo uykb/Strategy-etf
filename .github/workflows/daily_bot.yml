@@ -10,7 +10,7 @@ jobs:
   run-daily-bot:
     runs-on: ubuntu-latest
     permissions:
-      contents: write # 允许 GitHub Actions 自动提交更新持仓状态 json 文件
+      contents: write # 允许 GitHub Actions 自动提交更新持仓状态与台账文件
 
     steps:
       - name: Checkout repository
@@ -27,7 +27,11 @@ jobs:
           python -m pip install --upgrade pip
           pip install -r requirements.txt
 
-      - name: Start Clash Proxy
+      - name: Run unit tests
+        run: |
+          python -m unittest discover -s tests -v
+
+      - name: Start Clash Proxy (Farside only)
         run: |
           wget -q https://github.com/MetaCubeX/mihomo/releases/download/v1.18.2/mihomo-linux-amd64-v1.18.2.gz -O clash.gz
           gzip -d clash.gz
@@ -65,14 +69,18 @@ jobs:
           TG_BOT_TOKEN: ${{ secrets.TG_BOT_TOKEN }}
           TG_CHAT_ID: ${{ secrets.TG_CHAT_ID }}
           HYPERLIQUID_WALLET: ${{ secrets.HYPERLIQUID_WALLET }}
-          HTTP_PROXY: http://127.0.0.1:7890
-          HTTPS_PROXY: http://127.0.0.1:7890
+          FARSIDE_PROXY: http://127.0.0.1:7890
         run: |
           python bot.py
 
-      - name: Commit and push updated position state
+      - name: Commit and push updated position state and ledger
         run: |
           git config --global user.name "github-actions[bot]"
           git config --global user.email "github-actions[bot]@users.noreply.github.com"
           git add trade_state.json etf_cache.json
-          git diff --cached --quiet || (git commit -m "Auto-update state and cache [skip ci]" && git push)
+          if [ -f data/ledger.csv ]; then git add data/ledger.csv; fi
+          if ! git diff --cached --quiet; then
+            git commit -m "Auto-update state and cache [skip ci]"
+            git pull --rebase origin main
+            git push
+          fi

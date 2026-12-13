@@ -1,0 +1,15 @@
+__pycache__/
+*.py[cod]
+*$py.class
+.env
+clash
+clash.gz
+clash.log
+config.yaml
+free-nodes.yaml
+*.log
+backtest_compare_*.png
+data/*.png
+.pytest_cache/
+.DS_Store
+Thumbs.db
