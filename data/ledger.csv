@@ -1,2 +1,3 @@
 date,etf_date,etf_flow,sopr_28ma,btc_open,btc_close,atr_14,vol_20,signal,pos_state,entry_price,locked_sl,locked_tp,hl_szi,hl_unrealized_pnl,hl_account_value,funding_ann_pct,oi_usd_b,fng_value,ahr999,action_note
 2026-12-14,2026-12-11,0.0,0.850024,47601.21,47623.49,3871.17,0.9536,ZERO FLOW,0,0.0,0.0,0.0,0.0,0.0,664.28,0.15,2.02,6,0.2102,ZERO FLOW
+2026-12-15,2026-12-14,-19.7,0.848865,45740.22,45550.85,3885.31,0.9598,ZERO FLOW,0,0.0,0.0,0.0,0.0,0.0,618.11,5.05,2.186,5,0.1926,ZERO FLOW
