@@ -12,9 +12,9 @@
     "trough_price": 0.0,
     "breakeven_armed": false,
     "equity": 1000.0,
-    "last_run_date": "2026-12-22",
-    "last_etf_date": "2026-12-21",
+    "last_run_date": "2026-12-23",
+    "last_etf_date": "2026-12-22",
     "hl_szi": 0.0,
     "hl_unrealized_pnl": 0.0,
-    "hl_account_value": 876.732315
+    "hl_account_value": 1066.252702
 }
